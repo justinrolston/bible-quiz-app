@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -41,8 +44,6 @@ jobs:
       contents: read
       pages: write
       id-token: write
-      actions: read
-      deployments: write
       
     environment:
       name: github-pages
