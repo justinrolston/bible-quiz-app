@@ -17,6 +17,16 @@ describe("Generate Questions", () => {
     expect(questions[0].options.length).toBe(answerOptions + 1);
   });
 
+  test("Questions are plain text with direction and book, no HTML", () => {
+    const questions = generateQuestions(50);
+
+    for (const q of questions) {
+      expect(["before", "after"]).toContain(q.direction);
+      expect(q.question).toBe(`What book comes ${q.direction} ${q.book}?`);
+      expect(q.question).not.toMatch(/[<>]/);
+    }
+  });
+
   test("Generate 2 questions and 4 answer options ", () => {
     const genQuestions = 2;
     const answerOptions = 4;

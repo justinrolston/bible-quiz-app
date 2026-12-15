@@ -9,7 +9,7 @@ const Quiz = ({ questions }) => {
   const [selectedOption, setSelectedOption] = useState(null);
   const numberOfQuestions = questions.length;
   const isLastQuestion = numberOfQuestions === currentQuestionIndex + 1;
-  const { options, question, answer } = questions[currentQuestionIndex];
+  const { options, direction, book, answer } = questions[currentQuestionIndex];
 
   const handleNextQuestion = (selectedAnswer) => {
     if (selectedAnswer === answer) {
@@ -31,7 +31,8 @@ const Quiz = ({ questions }) => {
   } else {
     return (
       <QuizQuestion
-        question={question}
+        direction={direction}
+        book={book}
         options={options}
         selectedOption={selectedOption}
         isLastQuestion={isLastQuestion}
