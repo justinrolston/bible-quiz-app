@@ -1,5 +1,4 @@
-import { describe, it, expect } from "vitest";
-import React from "react";
+import { describe, it } from "vitest";
 import ReactDOM from "react-dom";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";

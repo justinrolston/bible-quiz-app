@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import QuizQuestion from "./QuizQuestion";
 import QuizScore from "./QuizScore";
 
