@@ -12,23 +12,24 @@ export function generateQuestions(numberOfQuestions, numberOfOptions = 2, bookLi
     let question;
     let answer;
 
+    let direction;
+
     if (questionType === "before" && bookIndex > 0) {
-      question = `What book comes <u>before</u> ${book}?`;
+      direction = "before";
       answer = bookList[bookIndex - 1];
     } else if (questionType === "after" && bookIndex < bookList.length - 1) {
-      question = `What book comes <u>after</u> ${book}?`;
+      direction = "after";
       answer = bookList[bookIndex + 1];
     } else {
       // If it's the first or last book, ask the opposite question
-      question =
-        questionType === "before"
-          ? `What book comes after ${book}?`
-          : `What book comes before ${book}?`;
+      direction = questionType === "before" ? "after" : "before";
       answer =
         questionType === "before"
           ? bookList[bookIndex + 1]
           : bookList[bookIndex - 1];
     }
+    // Plain text only; the UI adds emphasis with JSX (no HTML injection).
+    question = `What book comes ${direction} ${book}?`;
 
     const optionsPool = bookList
       .filter((b) => b !== answer)
@@ -38,7 +39,7 @@ export function generateQuestions(numberOfQuestions, numberOfOptions = 2, bookLi
       () => 0.5 - Math.random()
     );
 
-    questions.push({ question, options, answer });
+    questions.push({ question, direction, book, options, answer });
   }
 
   return questions;
